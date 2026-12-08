@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { UserPlus } from 'lucide-react'
 import { createClient, searchClients } from '../services/records'
 import { formatCpf, isValidCpf } from '../lib/format'
 import type { Client } from '../types'
@@ -130,14 +131,15 @@ export function ClientLookup({ onSelect, allowCreate = false }: ClientLookupProp
       {allowCreate && (
         <div className="create-client">
           <button
-            className="text-button"
+            className="button button--primary button--wide"
             onClick={() => {
               setShowCreateForm((shown) => !shown)
               setError('')
             }}
             type="button"
           >
-            {showCreateForm ? 'Fechar cadastro' : '+ Cadastrar novo cliente'}
+            {!showCreateForm && <UserPlus size={17} aria-hidden="true" />}
+            {showCreateForm ? 'Fechar cadastro' : 'Cadastrar novo cliente'}
           </button>
           {showCreateForm && (
             <form className="form-grid form-grid--compact" onSubmit={handleCreate}>
